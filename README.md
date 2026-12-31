@@ -1,14 +1,18 @@
 # Books & Me
 
-A macOS-first SwiftUI reading app built around `PDFKit` and local-first
-library management: import PDFs, track reading position and bookmarks,
-and browse your library from a dashboard.
+`Books & Me` is a macOS-first SwiftUI reading app scaffolded around `PDFKit`, `SwiftData`, and local-first library management.
 
-The actual Swift package lives in [`books&me/`](books&me) — see
-[`books&me/README.md`](books&me/README.md) for what's implemented and how
-to open it in Xcode.
+## What’s Included
 
-> Note: `books&me/test_outline.swift`, `test_outline2.swift`,
-> `test_pdf.swift`, and `test_pdfview.swift` are scratch scripts used to
-> probe `PDFKit` APIs during development, not part of the app or its test
-> suite (which lives under `books&me/Tests/`).
+- SwiftUI app shell with `NavigationSplitView`
+- PDF reader bridge using `NSViewRepresentable` + `PDFView`
+- Local import flow for PDFs with duplicate detection
+- App-managed library storage under `Application Support`
+- Resume position persistence with page + viewport coordinates
+- Per-book bookmarks and book detail screens
+- Thumbnail generation service with Quick Look fallback handling
+- Unit tests for import, duplicate detection, deletion, and resume behavior
+
+## Open In Xcode
+
+This repository is set up as a Swift package with an executable app target, so you can open [Package.swift](Package.swift) directly in Xcode and run the macOS app target there.
